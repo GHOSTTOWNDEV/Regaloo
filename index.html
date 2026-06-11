@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre Interactivo Ryzer</title>
+  <style>
+    :root {
+      --azul-principal: #722F37;
+      --azul-oscuro: #6e0000;
+      --azul-sombra: #550000;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #EED8D8;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Contenedor adaptativo */
+    .contenedor-sobre {
+      position: relative;
+      width: 85%;
+      max-width: 360px;
+      aspect-ratio: 4 / 2.8;
+      cursor: pointer;
+      transform: rotate(-12deg);
+      transition: transform 0.5s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Fondo interior del sobre */
+    .sobre-fondo {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 85%;
+      background-color: var(--azul-sombra);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+      z-index: 1;
+    }
+
+    /* Solapa superior (Triángulo de arriba) */
+    .solapa-superior {
+      position: absolute;
+      top: 15%;
+      width: 100%;
+      height: 50%;
+      background-color: var(--azul-principal);
+      clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
+      transform-origin: top;
+      transition: transform 0.4s ease-in-out, z-index 0.2s ease;
+      z-index: 5; /* Por encima de todo al estar cerrado */
+    }
+
+    /* SOLAPAS FRONTALES INDEPENDIENTES (Evita errores de renderizado) */
+    
+    /* Solapa Izquierda */
+    .solapa-izquierda {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50%; /* Llega exactamente hasta la mitad */
+      height: 85%;
+      background-color: var(--azul-principal);
+      clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+      border-radius: 0 0 0 8px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Solapa Derecha */
+    .solapa-derecha {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 50%; /* Inicia en la mitad y va a la derecha */
+      height: 85%;
+      background-color: var(--azul-principal);
+      clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+      border-radius: 0 0 8px 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Solapa Inferior (El triángulo de abajo) */
+    .solapa-inferior {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 85%;
+      background-color: var(--azul-oscuro);
+      clip-path: polygon(0% 100%, 50% 45%, 100% 100%);
+      border-radius: 0 0 8px 8px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* La carta con el botón dentro del sobre */
+    .carta {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 85%;
+      height: 55%;
+      background-color: #F5E6E6;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.5s ease-in-out, z-index 0.2s ease;
+      z-index: 2; /* Guardada dentro de las solapas */
+    }
+
+    /* Botón de descarga */
+    .boton-descargar {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #722F37;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+      white-space: nowrap;
+    }
+    /* =======================================================
+       ESTADOS ANIMADOS (Click / Tap)
+    ======================================================= */
+    
+    .contenedor-sobre.abierto {
+      transform: rotate(-3deg) translateY(40px);
+    }
+
+    /* La solapa superior se abre */
+    .contenedor-sobre.abierto .solapa-superior {
+      transform: rotateX(180deg);
+      z-index: 1; /* Pasa al fondo */
+      background-color: var(--azul-oscuro);
+    }
+
+    /* La carta sube y se vuelve clickeable */
+    .contenedor-sobre.abierto .carta {
+      transform: translate(-50%, -110%);
+      z-index: 6; /* Se posiciona por encima de todas las solapas */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor-sobre" id="sobreContenedor">
+    <div class="solapa-superior"></div>
+    
+    <div class="sobre-fondo"></div>
+    
+    <div class="carta">
+      <a href="regalo/regalo.pdf" download="feliz cumple.pdf" class="boton-descargar" id="btnDescarga">
+        OBTENER REGALO
+      </a>
+    </div>
+    
+    <div class="solapa-inferior"></div>
+    <div class="solapa-izquierda"></div>
+    <div class="solapa-derecha"></div>
+  </div>
+
+  <script>
+    const sobre = document.getElementById('sobreContenedor');
+    const btnDescarga = document.getElementById('btnDescarga');
+
+    sobre.addEventListener('click', function(e) {
+      if (e.target !== btnDescarga) {
+        this.classList.toggle('abierto');
+      }
+    });
+  </script>
+
+</body>
+</html>
